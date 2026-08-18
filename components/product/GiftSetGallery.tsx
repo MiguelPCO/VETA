@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 
 interface GiftSetGalleryProps {
   images: string[]
@@ -16,7 +16,7 @@ export function GiftSetGallery({ images, name }: GiftSetGalleryProps) {
     <div className="flex flex-col gap-4 lg:flex-row-reverse">
       <div className="relative aspect-square flex-1 overflow-hidden rounded-3xl bg-[var(--color-warm-ivory)]">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={activeIndex}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -33,7 +33,7 @@ export function GiftSetGallery({ images, name }: GiftSetGalleryProps) {
               priority={activeIndex === 0}
               onError={() => {}}
             />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 
@@ -41,7 +41,7 @@ export function GiftSetGallery({ images, name }: GiftSetGalleryProps) {
         <div className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-y-auto lg:max-h-[600px]">
           {images.map((img, i) => (
             <button
-              key={i}
+              key={img}
               onClick={() => setActiveIndex(i)}
               aria-label={`View image ${i + 1}`}
               className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border-2 transition-all ${

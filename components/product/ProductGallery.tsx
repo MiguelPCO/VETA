@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import type { Product } from '@/types/product'
 
 interface ProductGalleryProps {
@@ -24,7 +24,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
           }}
         />
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={activeIndex}
             initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
@@ -43,7 +43,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
                 onError={() => {}}
               />
             )}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 
@@ -52,7 +52,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
         <div className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-y-auto lg:max-h-[600px]">
           {product.images.map((img, i) => (
             <button
-              key={i}
+              key={img}
               onClick={() => setActiveIndex(i)}
               aria-label={`View image ${i + 1}`}
               className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border-2 transition-all ${

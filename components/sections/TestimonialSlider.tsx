@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { FadeIn } from '@/components/motion/FadeIn'
 
 const testimonials = [
@@ -44,7 +44,7 @@ export function TestimonialSlider() {
 
         <div className="relative mt-12 h-40">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
+            <m.div
               key={current}
               initial={{ opacity: 1, y: 0 }}
               animate={{ opacity: 1, y: 0 }}
@@ -60,14 +60,14 @@ export function TestimonialSlider() {
                 <span className="mx-2 font-sans text-sm text-[var(--color-vein-grey)]">&middot;</span>
                 <span className="font-sans text-sm text-[var(--color-vein-grey)]">{testimonials[current].location}</span>
               </cite>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
 
         <div className="mt-8 flex justify-center gap-2">
-          {testimonials.map((_, i) => (
+          {testimonials.map((t, i) => (
             <button
-              key={i}
+              key={t.author}
               onClick={() => setCurrent(i)}
               aria-label={`View testimonial ${i + 1}`}
               className={`h-1.5 transition-all duration-300 ${

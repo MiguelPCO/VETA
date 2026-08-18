@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useReducer, useEffect, useCallback } from 'react'
+import { createContext, useContext, useReducer, useEffect, useCallback, useMemo } from 'react'
 import type { CartState, CartAction, CartContextValue } from '@/types/cart'
 import type { Product } from '@/types/product'
 
@@ -44,13 +44,20 @@ function cartReducer(state: CartState, action: CartAction): CartState {
   }
 }
 
-const STORAGE_KEY = 'veta-cart'
+const STORAGE_KEY = 'veta-cart:v1'
+const LEGACY_STORAGE_KEY = 'veta-cart'
 
 function loadCartFromStorage(): CartItem[] {
   if (typeof window === 'undefined') return []
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? JSON.parse(raw) : []
+    if (raw) return JSON.parse(raw)
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY)
+    if (legacyRaw) {
+      localStorage.removeItem(LEGACY_STORAGE_KEY)
+      return JSON.parse(legacyRaw)
+    }
+    return []
   } catch {
     return []
   }
@@ -89,11 +96,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const totalItems = state.items.reduce((sum, i) => sum + i.quantity, 0)
   const totalPrice = state.items.reduce((sum, i) => sum + i.product.price * i.quantity, 0)
 
-  return (
-    <CartContext.Provider value={{ state, addItem, removeItem, updateQuantity, clearCart, openCart, closeCart, totalItems, totalPrice }}>
-      {children}
-    </CartContext.Provider>
+  const value = useMemo(
+    () => ({ state, addItem, removeItem, updateQuantity, clearCart, openCart, closeCart, totalItems, totalPrice }),
+    [state, addItem, removeItem, updateQuantity, clearCart, openCart, closeCart, totalItems, totalPrice]
   )
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
 
 export function useCart(): CartContextValue {

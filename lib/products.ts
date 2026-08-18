@@ -186,14 +186,6 @@ export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug)
 }
 
-export function getBestSellers(): Product[] {
-  return products.filter((p) => p.bestSeller)
-}
-
-export function getNewArrivals(): Product[] {
-  return products.filter((p) => p.isNew)
-}
-
 export function getRelatedProducts(slug: string, count = 3): Product[] {
   return products.filter((p) => p.slug !== slug).slice(0, count)
 }

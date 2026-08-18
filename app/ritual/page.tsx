@@ -214,8 +214,8 @@ export default function RitualPage() {
                   { rule: 'Use a draining soap dish', detail: 'Water is the enemy of longevity. A dish that drains adds weeks to the bar\'s life.' },
                   { rule: 'Keep it away from the stream', detail: 'Place the bar at the edge, not under the faucet. Use it, then set it aside.' },
                   { rule: 'Let it rest between uses', detail: 'A dry bar lasts longer, lathers better, and maintains its mineral appearance.' },
-                ].map((item, i) => (
-                  <div key={i} className="border-l-2 border-[var(--color-travertine-beige)] pl-5">
+                ].map((item) => (
+                  <div key={item.rule} className="border-l-2 border-[var(--color-travertine-beige)] pl-5">
                     <p className="font-serif text-base font-light text-[var(--color-stone-black)]">{item.rule}</p>
                     <p className="mt-2 font-sans text-xs leading-relaxed text-[var(--color-vein-grey)]">{item.detail}</p>
                   </div>

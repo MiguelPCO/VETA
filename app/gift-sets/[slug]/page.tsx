@@ -31,9 +31,10 @@ export default async function GiftSetPage({ params }: Props) {
   const set = getGiftSetBySlug(slug)
   if (!set) notFound()
 
-  const includedProducts = set.products
-    .map((productSlug) => getProductBySlug(productSlug))
-    .filter(Boolean)
+  const includedProducts = set.products.flatMap((productSlug) => {
+    const product = getProductBySlug(productSlug)
+    return product ? [product] : []
+  })
 
   return (
     <div className="pt-[100px]">

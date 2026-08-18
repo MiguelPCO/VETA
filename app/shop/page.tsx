@@ -33,7 +33,10 @@ export default async function ShopPage({ searchParams }: Props) {
   const filtered = (() => {
     if (activeFilter === 'best-sellers') return products.filter((product) => product.bestSeller)
     if (activeFilter === 'new') return products.filter((product) => product.isNew)
-    if (scentFamily) return products.filter((product) => scentFamily.products.includes(product.slug))
+    if (scentFamily) {
+      const scentFamilySlugs = new Set(scentFamily.products)
+      return products.filter((product) => scentFamilySlugs.has(product.slug))
+    }
     return products
   })()
 

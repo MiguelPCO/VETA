@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRef } from 'react'
@@ -14,7 +14,7 @@ export function HeroSection() {
   return (
     <section ref={ref} className="relative min-h-screen overflow-hidden bg-[var(--color-stone-black)]">
       {/* Background image with parallax */}
-      <motion.div
+      <m.div
         style={{ y, background: 'linear-gradient(135deg, #2a2520 0%, #1B1B19 40%, #3E5544 100%)' }}
         className="absolute inset-0"
       >
@@ -22,11 +22,12 @@ export function HeroSection() {
           src="/images/hero/hero-collection.jpg"
           alt="VETA soap collection on marble"
           fill
+          sizes="100vw"
           className="object-cover opacity-70"
           priority
           onError={() => {}}
         />
-      </motion.div>
+      </m.div>
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-[var(--color-stone-black)]/40" />
@@ -39,7 +40,7 @@ export function HeroSection() {
       />
 
       {/* Content */}
-      <motion.div
+      <m.div
         style={{ opacity }}
         className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center"
       >
@@ -75,13 +76,13 @@ export function HeroSection() {
         {/* Scroll hint */}
         <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
           <span className="font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-carrara-white)]/40">Discover</span>
-          <motion.div
+          <m.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
             className="h-8 w-px bg-gradient-to-b from-[var(--color-carrara-white)]/40 to-transparent"
           />
         </div>
-      </motion.div>
+      </m.div>
     </section>
   )
 }

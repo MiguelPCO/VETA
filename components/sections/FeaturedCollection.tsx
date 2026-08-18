@@ -5,7 +5,8 @@ import { FadeIn } from '@/components/motion/FadeIn'
 
 export function FeaturedCollection() {
   const featured = products.filter((p) => p.bestSeller || p.isNew).slice(0, 4)
-  const remaining = products.filter((p) => !featured.includes(p)).slice(0, 2)
+  const featuredIds = new Set(featured.map((p) => p.id))
+  const remaining = products.filter((p) => !featuredIds.has(p.id)).slice(0, 2)
   const display = [...featured, ...remaining].slice(0, 6)
 
   return (

@@ -157,7 +157,7 @@ export default async function ProductPage({ params }: Props) {
           </FadeIn>
           <div className="flex flex-col divide-y divide-[var(--color-vein-grey)]/20">
             {faqItems.map((item, i) => (
-              <FadeIn key={i} delay={i * 0.06}>
+              <FadeIn key={item.q} delay={i * 0.06}>
                 <details className="group py-5">
                   <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
                     <span className="font-sans text-sm font-medium text-[var(--color-stone-black)]">{item.q}</span>

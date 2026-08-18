@@ -83,7 +83,9 @@ export default async function JournalPage({ searchParams }: Props) {
               New articles, new scents and special offers, directly to you.
             </p>
             <form className="mt-8 flex gap-0">
+              <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
               <input
+                id="journal-newsletter-email"
                 type="email"
                 placeholder="Your email"
                 className="flex-1 border border-[var(--color-vein-grey)]/30 bg-transparent px-5 py-3 font-sans text-sm text-[var(--color-stone-black)] placeholder:text-[var(--color-vein-grey)] focus:border-[var(--color-stone-black)] focus:outline-none"

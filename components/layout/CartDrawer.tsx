@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react'
 import Link from 'next/link'
@@ -15,17 +15,19 @@ export function CartDrawer() {
       {state.isOpen && (
         <>
           {/* Backdrop */}
-          <motion.div
+          <m.button
+            type="button"
+            aria-label="Close bag"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[var(--color-stone-black)]/30"
+            className="fixed inset-0 z-40 cursor-default bg-[var(--color-stone-black)]/30"
             onClick={closeCart}
           />
 
           {/* Drawer */}
-          <motion.aside
+          <m.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -126,7 +128,7 @@ export function CartDrawer() {
                 </button>
               </div>
             )}
-          </motion.aside>
+          </m.aside>
         </>
       )}
     </AnimatePresence>

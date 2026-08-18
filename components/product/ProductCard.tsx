@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ShoppingBag } from 'lucide-react'
 import type { Product } from '@/types/product'
 import { useCart } from '@/lib/cart-context'
@@ -16,7 +16,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart()
 
   return (
-    <motion.article
+    <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
       className="group flex flex-col bg-[var(--color-warm-ivory)] rounded-2xl overflow-hidden"
@@ -95,6 +95,6 @@ export function ProductCard({ product }: ProductCardProps) {
           </button>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   )
 }

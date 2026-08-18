@@ -97,8 +97,8 @@ export default function SupportPage() {
                 {section.title}
               </h2>
               <div className="flex flex-col divide-y divide-[var(--color-vein-grey)]/20">
-                {section.items.map((item, i) => (
-                  <details key={i} className="group py-5">
+                {section.items.map((item) => (
+                  <details key={item.q} className="group py-5">
                     <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
                       <span className="font-sans text-sm font-medium text-[var(--color-stone-black)]">{item.q}</span>
                       <span className="mt-0.5 flex-shrink-0 font-sans text-[var(--color-vein-grey)] transition-transform group-open:rotate-45">+</span>

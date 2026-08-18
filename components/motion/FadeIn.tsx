@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 interface FadeInProps {
   children: React.ReactNode
@@ -10,18 +10,19 @@ interface FadeInProps {
   id?: string
 }
 
+const DIRECTION_OFFSETS = {
+  up: { y: 24, x: 0 },
+  down: { y: -24, x: 0 },
+  left: { y: 0, x: 24 },
+  right: { y: 0, x: -24 },
+  none: { y: 0, x: 0 },
+} as const
+
 export function FadeIn({ children, delay = 0, className, direction = 'up', id }: FadeInProps) {
-  const dirMap = {
-    up: { y: 24, x: 0 },
-    down: { y: -24, x: 0 },
-    left: { y: 0, x: 24 },
-    right: { y: 0, x: -24 },
-    none: { y: 0, x: 0 },
-  }
-  const { y, x } = dirMap[direction]
+  const { y, x } = DIRECTION_OFFSETS[direction]
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 1, y: 0, x: 0 }}
       whileInView={{ opacity: 1, y: 0, x: 0 }}
       animate={{ opacity: 1, y: 0, x: 0 }}
@@ -31,6 +32,6 @@ export function FadeIn({ children, delay = 0, className, direction = 'up', id }:
       id={id}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
