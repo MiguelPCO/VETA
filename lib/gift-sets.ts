@@ -1,0 +1,95 @@
+import type { GiftSet } from '@/types/product'
+
+export const giftSets: GiftSet[] = [
+  {
+    id: 'fresh-ritual-set',
+    slug: 'fresh-ritual-set',
+    name: 'Fresh Ritual Set',
+    tagline: 'Three bars for clarity and light.',
+    products: ['carrara-bergamot', 'calacatta-neroli', 'travertino-cotton'],
+    price: 5200,
+    image: '/images/gift-sets/fresh-ritual-1.png',
+    images: [
+      '/images/gift-sets/fresh-ritual-1.png',
+      '/images/gift-sets/fresh-ritual-2.png',
+      '/images/gift-sets/fresh-ritual-3.png',
+      '/images/gift-sets/fresh-ritual-4.png',
+      '/images/gift-sets/fresh-ritual-5.png',
+    ],
+    description: 'Our three cleanest, most luminous bars. Crisp bergamot, soft neroli, and pure cotton — a complete ritual for those who want simplicity refined.',
+    occasion: ['Everyday gift', 'Thank you', 'Housewarming'],
+  },
+  {
+    id: 'botanical-set',
+    slug: 'botanical-set',
+    name: 'Botanical Set',
+    tagline: 'Inspired by the Mediterranean garden.',
+    products: ['verde-alpi-fig-leaf', 'rosa-portugues-peony', 'arabescato-jasmine'],
+    price: 5400,
+    image: '/images/gift-sets/botanical-1.png',
+    images: [
+      '/images/gift-sets/botanical-1.png',
+      '/images/gift-sets/botanical-2.png',
+      '/images/gift-sets/botanical-3.png',
+      '/images/gift-sets/botanical-4.png',
+      '/images/gift-sets/botanical-5.png',
+    ],
+    description: 'Green fig leaf, dusty peony, and luminous jasmine. Three bars that bring the scent of a Mediterranean garden into the daily ritual.',
+    occasion: ['Spring gift', 'Birthday', "Mother's day"],
+  },
+  {
+    id: 'warm-stone-set',
+    slug: 'warm-stone-set',
+    name: 'Warm Stone Set',
+    tagline: 'Deep, grounding, and sensorial.',
+    products: ['nero-marquina-cedar', 'emperador-amber', 'onyx-honey-tonka'],
+    price: 5800,
+    image: '/images/gift-sets/warm-stone-1.png',
+    images: [
+      '/images/gift-sets/warm-stone-1.png',
+      '/images/gift-sets/warm-stone-2.png',
+      '/images/gift-sets/warm-stone-3.png',
+      '/images/gift-sets/warm-stone-4.png',
+      '/images/gift-sets/warm-stone-5.png',
+    ],
+    description: 'Cedar, amber, and honey tonka. Three of the richest bars in the collection for those who prefer their rituals warm and unhurried.',
+    occasion: ['Winter gift', 'Anniversary', 'Premium gifting'],
+  },
+  {
+    id: 'discovery-set',
+    slug: 'discovery-set',
+    name: 'Discovery Set',
+    tagline: 'The complete collection. Mini format.',
+    products: ['carrara-bergamot', 'calacatta-neroli', 'nero-marquina-cedar', 'verde-alpi-fig-leaf', 'rosa-portugues-peony'],
+    price: 4800,
+    image: '/images/gift-sets/discovery.jpg',
+    images: [
+      '/images/gift-sets/discovery.jpg',
+      '/images/gift-sets/discovery-set.jpg',
+    ],
+    description: 'Five mini bars to find your scent. The perfect first VETA experience — or a thoughtful gift for someone who deserves options.',
+    occasion: ['First gift', 'Introduction', 'Sampler'],
+  },
+  {
+    id: 'complete-stone-ritual',
+    slug: 'complete-stone-ritual',
+    name: 'Complete Stone Ritual',
+    tagline: 'Every marble. Every scent. One collection.',
+    products: ['carrara-bergamot', 'calacatta-neroli', 'nero-marquina-cedar', 'verde-alpi-fig-leaf', 'rosa-portugues-peony', 'emperador-amber', 'travertino-cotton', 'arabescato-jasmine', 'onyx-honey-tonka', 'rojo-alicante-geranium'],
+    price: 17000,
+    image: '/images/gift-sets/complete-ritual-1.png',
+    images: [
+      '/images/gift-sets/complete-ritual-1.png',
+      '/images/gift-sets/complete-ritual-2.png',
+      '/images/gift-sets/complete-ritual-3.png',
+      '/images/gift-sets/complete-ritual-4.png',
+      '/images/gift-sets/complete-ritual-5.png',
+    ],
+    description: 'The full VETA collection. Ten bars, ten marbles, ten rituals. Presented in a custom gift box — the most complete stone ritual available.',
+    occasion: ['Wedding', 'Corporate gift', 'Collector'],
+  },
+]
+
+export function getGiftSetBySlug(slug: string): GiftSet | undefined {
+  return giftSets.find((g) => g.slug === slug)
+}

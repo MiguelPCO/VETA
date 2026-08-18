@@ -1,0 +1,44 @@
+.next/
+node_modules/
+.env*.local
+.env
+out/
+build/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw AI-generated image dumps (unprocessed originals, superseded by the
+# renamed files consumed by lib/products.ts and lib/gift-sets.ts)
+public/images/products/Arabescato Jasmine/
+public/images/products/Calacatta Neroli/
+public/images/products/Carrara Bergamot/
+public/images/products/Emperador Amber/
+public/images/products/Nero Marquina Cedar/
+public/images/products/Onyx Honey/
+public/images/products/Rojo Alicante Geranium/
+public/images/products/Rosa Portugués Peony/
+public/images/products/Travertino Cotton/
+public/images/products/Verde Alpi Fig Leaf/
+public/images/gift-sets/Botanical Set/
+public/images/gift-sets/Complete Stone Ritual/
+public/images/gift-sets/Fresh Ritual Set/
+public/images/gift-sets/Warm Stone Set/
+
+# Unused low-res jpg duplicates left over from image generation (png versions
+# in the same folders are what the app actually references)
+public/images/products/*.jpg
+public/images/gift-sets/botanical.jpg
+public/images/gift-sets/botanical-set.jpg
+public/images/gift-sets/complete-ritual.jpg
+public/images/gift-sets/complete-stone-ritual.jpg
+public/images/gift-sets/fresh-ritual.jpg
+public/images/gift-sets/warm-stone.jpg
+public/images/gift-sets/warm-stone-set.jpg
+public/images/lifestyle/hotel-boutique.jpg
+public/images/lifestyle/ingredients-hero.jpg
+public/images/lifestyle/scent-guide.jpg

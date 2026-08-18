@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── VETA Brand Colors ── */
+  --color-carrara-white: #F6F4EE;
+  --color-warm-ivory: #EFE7DA;
+  --color-vein-grey: #A8A39B;
+  --color-stone-black: #171715;
+  --color-travertine-beige: #CDBB9F;
+  --color-calacatta-cream: #E8DDC8;
+
+  /* ── Product Accent Colors ── */
+  --color-nero-marquina: #1B1B19;
+  --color-verde-alpi: #3E5544;
+  --color-rosa-portugues: #D6A49B;
+  --color-emperador-brown: #6B4B36;
+  --color-onyx-honey: #D8B46F;
+  --color-rojo-alicante: #8F4036;
+  --color-water-blue-grey: #B8C4C1;
+  --color-soft-clay: #B9826A;
+
+  /* ── Typography ── */
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  /* ── Spacing scale ── */
+  --spacing-section: 5rem;
+  --spacing-section-lg: 8rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-carrara-white);
+  color: var(--color-stone-black);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--color-travertine-beige);
+  color: var(--color-stone-black);
+}
+
+/* Focus ring — subtle mineral */
+:focus-visible {
+  outline: 1.5px solid var(--color-vein-grey);
+  outline-offset: 3px;
+}
+
+/* Scrollbar — minimal */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-vein-grey); border-radius: 2px; }
+
+.nav-dropdown-menu {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  visibility: hidden;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease,
+    visibility 150ms ease;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu,
+.nav-dropdown[data-open="true"] .nav-dropdown-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
